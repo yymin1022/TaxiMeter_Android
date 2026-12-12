@@ -54,6 +54,11 @@
     <string name="history_clipboard_copy_format">택시미터기와 함께 %1$.1fkm 달렸어요.\n총 요금: %2$s원\n주행 시간: %3$d분 %4$d초\n%5$s</string>
     <string name="history_snack_bar_copied">주행기록이 클립보드에 복사되었습니다.</string>
 
+    <string name="notice_empty">등록된 알림이 없습니다.</string>
+    <string name="notice_type_notice">공지</string>
+    <string name="notice_type_update">업데이트</string>
+    <string name="notice_btn_update_store">스토어에서 업데이트</string>
+
     <string name="meter_cost">%s원</string>
     <string name="meter_info_speed_title">현재 속도</string>
     <string name="meter_info_status_title">주행 상태</string>

@@ -62,6 +62,11 @@
     <string name="history_clipboard_copy_format">Traveled %1$.1f km with TaxiMeter.\nTotal Fare: ₩%2$s\nDuration: %3$d min %4$d sec\n%5$s</string>
     <string name="history_snack_bar_copied">Driving history copied to clipboard.</string>
 
+    <string name="notice_empty">No notices yet.</string>
+    <string name="notice_type_notice">Notice</string>
+    <string name="notice_type_update">Update</string>
+    <string name="notice_btn_update_store">Update on Play Store</string>
+
     <string name="meter_cost">₩%s</string>
     <string name="meter_info_speed_title">Current Speed</string>
     <string name="meter_info_speed_data" translatable="false">%.1f km/h</string>
