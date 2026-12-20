@@ -7,7 +7,7 @@ import androidx.core.content.edit
 /**
  * Preference Data Source
  * - Get / Set each preference values
- * - Boolean, Float, Int, Long, String types are supported
+ * - Boolean, Float, Int, Long, String, StringSet types are supported
  */
 class PreferenceDataSource @Inject constructor(
     // Inject Shared Preferences Instance
@@ -66,5 +66,16 @@ class PreferenceDataSource @Inject constructor(
 
     fun setLong(key: String, value: Long) {
         pref.edit { putLong(key, value) }
+    }
+
+    /**
+     * Getter / Setter for StringSet value
+     */
+    fun getStringSet(key: String, defaultValue: Set<String> = emptySet()): Set<String> {
+        return pref.getStringSet(key, defaultValue)?.toSet() ?: defaultValue
+    }
+
+    fun setStringSet(key: String, value: Set<String>) {
+        pref.edit { putStringSet(key, value.toSet()) }
     }
 }

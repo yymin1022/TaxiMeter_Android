@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
@@ -44,6 +44,9 @@ class NoticeRepositoryImpl @Inject constructor(
     private val _notices = MutableStateFlow<List<Notice>>(emptyList())
     private val _lastTabOpenedAt = MutableStateFlow(
         preferenceDataSource.getLong(PreferenceDefs.PREF_KEY_NOTICE_LAST_TAB_OPENED_AT, 0L)
+    )
+    private val _readNoticeIds = MutableStateFlow(
+        preferenceDataSource.getStringSet(PreferenceDefs.PREF_KEY_NOTICE_READ_IDS)
     )
 
     @Volatile
@@ -98,7 +101,9 @@ class NoticeRepositoryImpl @Inject constructor(
         }.distinctUntilChanged()
     }
 
-    override fun observeReadNoticeIds(): Flow<Set<String>> = emptyFlow()
+    override fun observeReadNoticeIds(): Flow<Set<String>> {
+        return _readNoticeIds.asStateFlow()
+    }
 
     override fun markNoticeTabOpened() {
         val latestNoticeAt = _notices.value.maxOfOrNull { it.createdAt } ?: 0L
@@ -107,5 +112,10 @@ class NoticeRepositoryImpl @Inject constructor(
         _lastTabOpenedAt.value = openedAt
     }
 
-    override fun markNoticeAsRead(noticeId: String) = Unit
+    override fun markNoticeAsRead(noticeId: String) {
+        if (noticeId.isBlank() || _readNoticeIds.value.contains(noticeId)) return
+
+        val updatedIds = _readNoticeIds.updateAndGet { it + noticeId }
+        preferenceDataSource.setStringSet(PreferenceDefs.PREF_KEY_NOTICE_READ_IDS, updatedIds)
+    }
 }
