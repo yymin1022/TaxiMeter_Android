@@ -26,4 +26,18 @@ class FirestoreDataSource @Inject constructor(
             .await()
             .toObject(clazz)
     }
+
+    /**
+     * Get all Firestore Documents in [collection], and convert each as object [T]
+     */
+    suspend fun <T> getCollectionObjects(
+        collection: String,
+        clazz: Class<T>,
+    ): List<T> {
+        return firestore.collection(collection)
+            .get()
+            .await()
+            .documents
+            .mapNotNull { it.toObject(clazz) }
+    }
 }
