@@ -3,6 +3,7 @@ package com.yong.taximeter.route.main.viewmodel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.lifecycle.ViewModel
@@ -51,14 +52,21 @@ class MainViewModel @Inject constructor(
                     titleRes = R.string.main_tab_history,
                 ))
 
-            // 2. Store Tab
+            // 2. Notice Tab
+            add(
+                TabInfo(
+                    icon = Icons.Outlined.Notifications,
+                    titleRes = R.string.main_tab_notice,
+                ))
+
+            // 3. Store Tab
             add(
                 TabInfo(
                     icon = Icons.Outlined.ShoppingCart,
                     titleRes = R.string.main_tab_store,
                 ))
 
-            // 3. Setting Tab
+            // 4. Setting Tab
             add(
                 TabInfo(
                     icon = Icons.Outlined.Settings,

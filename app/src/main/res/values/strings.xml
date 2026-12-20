@@ -3,6 +3,7 @@
 
     <string name="main_tab_home">Home</string>
     <string name="main_tab_history">History</string>
+    <string name="main_tab_notice">Notices</string>
     <string name="main_tab_setting">Setting</string>
     <string name="main_tab_store">Store</string>
 

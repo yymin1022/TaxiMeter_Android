@@ -20,6 +20,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.yong.taximeter.route.main.model.TabInfo
 import com.yong.taximeter.route.main.subscreen.history.ui.HistoryScreen
 import com.yong.taximeter.route.main.subscreen.home.ui.HomeScreen
+import com.yong.taximeter.route.main.subscreen.notice.ui.NoticeScreen
 import com.yong.taximeter.route.main.subscreen.setting.ui.SettingScreen
 import com.yong.taximeter.route.main.subscreen.store.ui.StoreScreen
 import com.yong.taximeter.route.main.viewmodel.MainViewModel
@@ -99,14 +100,19 @@ private fun MainSubscreen(
                 snackBarHostState = snackBarHostState,
             )
 
-            // 2. Store UI
-            2 -> StoreScreen(
+            // 2. Notice UI
+            2 -> NoticeScreen(
+                modifier = Modifier,
+            )
+
+            // 3. Store UI
+            3 -> StoreScreen(
                 modifier = Modifier,
                 snackBarHostState = snackBarHostState,
             )
 
-            // 3. Setting UI
-            3 -> SettingScreen(
+            // 4. Setting UI
+            4 -> SettingScreen(
                 modifier = Modifier,
             )
 
