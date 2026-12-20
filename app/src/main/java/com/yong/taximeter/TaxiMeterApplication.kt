@@ -6,6 +6,7 @@ import com.yong.taximeter.domain.defs.PreferenceDefs
 import com.yong.taximeter.domain.defs.ProductDefs
 import com.yong.taximeter.domain.model.PurchaseState
 import com.yong.taximeter.domain.repository.BillingRepository
+import com.yong.taximeter.domain.repository.NoticeRepository
 import com.google.android.gms.ads.MobileAds
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +18,7 @@ import javax.inject.Inject
 @HiltAndroidApp
 class TaxiMeterApplication: Application() {
     @Inject lateinit var billingRepository: BillingRepository
+    @Inject lateinit var noticeRepository: NoticeRepository
     @Inject lateinit var preferenceDataSource: PreferenceDataSource
 
     private val appScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
@@ -30,6 +32,10 @@ class TaxiMeterApplication: Application() {
         appScope.launch {
             billingRepository.connect()
                 .onSuccess { syncPurchaseState() }
+        }
+
+        appScope.launch {
+            noticeRepository.fetchNotices()
         }
     }
 
