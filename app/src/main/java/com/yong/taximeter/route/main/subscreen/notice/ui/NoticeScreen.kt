@@ -1,5 +1,6 @@
 package com.yong.taximeter.route.main.subscreen.notice.ui
 
+import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,14 +30,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yong.taximeter.R
@@ -58,6 +62,16 @@ fun NoticeScreen(
     viewModel: NoticeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    val openUrlRequest = uiState.openUrlRequest
+    LaunchedEffect(openUrlRequest) {
+        openUrlRequest?.let { url ->
+            val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+            runCatching { context.startActivity(intent) }
+            viewModel.clearOpenUrlRequest()
+        }
+    }
 
     uiState.selectedNotice?.let { selectedNotice ->
         NoticeDetailBottomSheet(
