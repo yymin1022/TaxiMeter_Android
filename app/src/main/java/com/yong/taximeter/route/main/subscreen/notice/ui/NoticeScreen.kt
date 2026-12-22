@@ -15,11 +15,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -36,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yong.taximeter.R
+import com.yong.taximeter.common.ui.sheet.CommonBottomSheet
 import com.yong.taximeter.common.ui.theme.Typography
 import com.yong.taximeter.domain.model.Notice
 import com.yong.taximeter.domain.model.NoticeType
@@ -53,6 +58,15 @@ fun NoticeScreen(
     viewModel: NoticeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    uiState.selectedNotice?.let { selectedNotice ->
+        NoticeDetailBottomSheet(
+            notice = selectedNotice,
+            showStoreShortcut = uiState.showStoreShortcut,
+            onDismiss = viewModel::dismissNoticeDetail,
+            onClickStoreShortcut = viewModel::onClickStoreShortcut,
+        )
+    }
 
     Box(
         modifier = modifier
@@ -255,6 +269,70 @@ private fun NoticeTypeLabel(
             style = Typography.labelSmall,
             color = contentColor,
         )
+    }
+}
+
+/**
+ * System Modal Bottom Sheet displaying full notice details
+ */
+@Composable
+private fun NoticeDetailBottomSheet(
+    notice: Notice,
+    showStoreShortcut: Boolean,
+    onDismiss: () -> Unit,
+    onClickStoreShortcut: () -> Unit,
+) {
+    val dateText = rememberNoticeDateText(notice.createdAt)
+
+    CommonBottomSheet(
+        onDismiss = onDismiss,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            NoticeTypeLabel(type = notice.type)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = dateText,
+                style = Typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = notice.title,
+            style = Typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+        HorizontalDivider()
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(weight = 1f, fill = false)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            Text(
+                text = notice.content,
+                style = Typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        if (showStoreShortcut) {
+            Spacer(modifier = Modifier.height(20.dp))
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = onClickStoreShortcut,
+            ) {
+                Text(text = stringResource(R.string.notice_btn_update_store))
+            }
+        }
     }
 }
 
